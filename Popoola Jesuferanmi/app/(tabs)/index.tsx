@@ -1,53 +1,63 @@
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider
-} from "@react-navigation/native";
-import { StyleSheet } from "react-native";
+import { Image, StyleSheet } from "react-native";
 
-
-
-export default function HomeScreen() {
+export default function RestaurantScreen() {
   const colorScheme = useColorScheme();
+
   return (
-    <>
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-        <ThemedView style={styles.titleContainer}>
-          <ThemedText type="title">
-            Hello my name is Popoola Jesuferanmi
-          </ThemedText>
-        </ThemedView>
-        <ThemedView style={styles.stepContainer}>
-          <ThemedText type="subtitle">
-            My first react native assignment
-          </ThemedText>
-        </ThemedView>
-      </ThemeProvider>
-    </>
+    <ThemedView style={styles.container}>
+      <Image
+        source={{
+          uri: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+        }}
+        style={styles.image}
+      />
+
+      <ThemedText type="title" style={styles.title}>
+        Tasty Bites Restaurant
+      </ThemedText>
+
+      <ThemedText type="subtitle" style={styles.subtitle}>
+        Delicious meals made with love 🍲❤️
+      </ThemedText>
+
+      <ThemedText type="subtitle" style={styles.subtitle}>
+        Where luxury meets delicacy !!!!!
+      </ThemedText>
+
+      <ThemedText style={styles.description}>
+        Enjoy a variety of local and continental dishes prepared by top chefs.
+        Dine-in or order online anytime.
+      </ThemedText>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "column",
+  container: {
+    flex: 1,
     alignItems: "center",
-    gap: 8,
-    marginTop: 150,
+    padding: 20,
+    marginTop: 50,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-    flexDirection: "column",
-    alignItems: "center",
+  image: {
+    width: "100%",
+    height: 220,
+    borderRadius: 12,
+    marginBottom: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
+  title: {
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  subtitle: {
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  description: {
+    textAlign: "center",
+    paddingHorizontal: 10,
   },
 });
